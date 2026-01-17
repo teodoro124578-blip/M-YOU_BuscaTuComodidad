@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Novedades</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!-- ========================= -->
+<!-- LOGIN / REGISTRO -->
+<!-- ========================= -->
+<div id="auth" class="pantalla"
+style="background-image:url('https://raw.githubusercontent.com/teodoro124578-blip/M-YOU/main/Login.png')">
+
+  <div class="card">
+    <h1>M & YOU</h1>
+    <h3>Estilo y moda</h3>
+
+    <!-- LOGIN -->
+    <div id="login-form">
+      <input id="login-usuario" placeholder="Usuario">
+      <input id="login-clave" type="password" placeholder="Contraseña">
+
+      <label class="mostrar">
+        <input type="checkbox" onclick="togglePassword('login-clave')">
+        Mostrar contraseña
+      </label>
+
+      <button onclick="login()">Iniciar sesión</button>
+      <button class="link" onclick="mostrarRegistro()">Registrarse</button>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="registro-form" class="hidden">
+      <input id="reg-usuario" placeholder="Usuario">
+      <input id="reg-clave" type="password">
+      <input id="reg-nombre" placeholder="Nombre completo">
+      <input id="reg-email" placeholder="Correo">
+
+      <button onclick="registrar()">Crear cuenta</button>
+      <button class="link" onclick="mostrarLogin()">Volver</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= -->
+<!-- APP (SOLO UNA VEZ) -->
+<!-- ========================= -->
+<div id="app" class="hidden pantalla"
+style="background-image:url('https://raw.githubusercontent.com/teodoro124578-blip/M-YOU/main/Bienvenida.png')">
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <p id="bienvenida"></p>
+    </div>
+
+    <button onclick="cambiarSeccion('Solicitar Arreglo')">Solicitar Arreglo</button>
+    <button onclick="cambiarSeccion('Mis Arreglos')">Mis Arreglos</button>
+   
+<!-- BOTON DE GARANTIA
+ <button onclick="cambiarSeccion('Garantías')">Garantías</button>
+-->
+
+    <button onclick="cambiarSeccion('Novedades')">Novedades</button>
+    <button onclick="cambiarSeccion('Promociones')">Promociones</button>
+    <button onclick="cerrarSesion()">Cerrar sesión</button>
+  </aside>
+
+<div class="contenido">
+  <h2 id="titulo-seccion">Bienvenida</h2>
+
+<div id="seccion-bienvenida" class="seccion activa">
+  <div class="card-contenido">
+
+    <h3>Nuestra misión</h3>
+    <p>
+      Ofrecer arreglos y prendas de vestir de alta calidad, cuidando cada detalle
+      para que nuestros clientes se sientan seguros, cómodos y orgullosos de lo que usan.
+      Cada prenda que pasa por nuestras manos es tratada como única.
+    </p>
+
+    <h3>Nuestra visión</h3>
+    <p>
+      Ser una tienda reconocida por la excelencia en arreglos y venta de ropa,
+      destacándonos por la confianza, el estilo y la satisfacción de nuestros clientes.
+      Queremos que cada persona nos recuerde como el lugar donde su ropa volvió a brillar.
+    </p>
+
+  </div>
+</div>
+
+
+  
+
+  <!-- SECCIÓN: Solicitar Arreglo -->
+  <div id="seccion-solicitar-arreglo" class="seccion hidden">
+    <div class="card-contenido">
+
+      <label>Nombre del cliente:</label>
+      <input type="text" id="nombre_cliente" value="" readonly>
+
+      <p class="espacio">
+        <label>Fecha de entrega:</label>
+        <input type="date" id="fecha_inicio" onchange="actualizarFechaPrevia()"><br><br>
+
+        <label>Urgencia:</label>
+        <select id="urgencia" onchange="actualizarFechaPrevia()">
+          <option value="Urgente">Urgente</option>
+          <option value="Moderado">Moderado</option>
+          <option value="Normal">Normal</option>
+        </select><br><br>
+
+        <!-- Previsualización de fecha estimada -->
+        <p id="fecha_previa" style="font-weight:bold; color:black; margin-top:5px;"></p>
+
+        <h3>Tipo de arreglo:</h3>
+
+<div class="prendas-rapidas">
+  <button type="button" onclick="agregarArreglo('Vestido')">Vestido</button>
+  <button type="button" onclick="agregarArreglo('Pantalón')">Pantalón</button>
+  <button type="button" onclick="agregarArreglo('Chaqueta')">Chaqueta</button>
+  <button type="button" onclick="agregarArreglo('Buzo')">Buzo</button>
+  <button type="button" onclick="agregarArreglo('Camisa')">Camisa</button>
+  <button type="button" onclick="agregarArreglo('Blusa')">Blusa</button>
+  <button type="button" onclick="agregarArreglo('Falda')">Falda</button>
+  <button type="button" onclick="agregarArreglo('Jean')">Jean</button>
+</div>
+
+        <div id="tipo_arreglo_container"></div>
+        <button type="button" onclick="agregarArreglo()">+ Agregar prenda</button>
+        <p>Por favor, colocar solo una prenda por casilla.</p><br>
+
+        <label>Teléfono:</label>
+        <input type="text" id="telefono" placeholder="Ej: 3101234567"><br><br>
+
+        <label>Tipo de entrega:</label>
+        <select id="tipo_entrega" onchange="mostrarDireccion()">
+          <option value="Local">Local</option>
+          <option value="Casa">Casa</option>
+        </select><br><br>
+
+        <div id="direccion_container" style="display:none">
+          <label>Dirección:</label>
+          <input type="text" id="direccion" placeholder="Ej: Casa, tercer piso"><br><br>
+        </div>
+
+        <label>Imagen del pedido:</label>
+        <input type="file" id="fileInput" style="width: 100%; margin-bottom: 10px;"accept="image/*"><br>
+
+        <button id="btnRegistrar" onclick="registrarYSubir()">Registrar pedido</button>
+
+        <h3>Resultado:</h3>
+        <pre id="resultados"></pre>
+    </div>
+  </div> <!-- cierre correcto de seccion-solicitar-arreglo -->
+
+  <!-- SECCIÓN: Mis Arreglos -->
+  <div id="seccion-mis-arreglos" class="seccion hidden">
+    <div class="card-contenido">
+
+      <h2>Consultar Estado de Pedido</h2>
+
+      <!-- Nombre del usuario fijo -->
+      <input type="text" id="nombre" readonly placeholder="Nombre completo" style="background-color:#f0f0f0; margin-bottom:10px;">
+
+      <!-- Botón para consultar pedidos -->
+      <button onclick="consultar()">Consultar</button>
+
+      <!-- Resultados -->
+      <div id="resultadosMisArreglos" style="margin-top:15px;"></div>
+    </div>
+  </div> <!-- cierre correcto de seccion-mis-arreglos -->
+
+  <!-- SECCIÓN: Garantías -->
+  <div id="seccion-garantias" class="hidden">Garantías...</div>
+
+  <!-- SECCIÓN: Novedades -->
+  <!-- SECCIÓN: Novedades -->
+<div id="seccion-novedades" class="seccion hidden">
+  <div class="card-contenido">
+
+    <h2>📢 Novedades</h2>
+
+    <p style="font-size:14px; margin-bottom:15px;">
+      Entérate de las últimas noticias, anuncios y actualizaciones de M & YOU.
+    </p>
+
+    <div class="news-wrapper">
+
+  <div id="novedades"></div>
+
+  <div id="empty" class="empty" style="display:none;">
+    No hay novedades en este momento.
+  </div>
+
+</div>
+
+
+  </div>
+</div>
+
+
+  <!-- SECCIÓN: Promociones -->
+<!-- SECCIÓN: Promociones -->
+<div id="seccion-promociones" class="seccion hidden">
+  <div class="card-contenido">
+
+    <h2>🔥 Promociones Especiales</h2>
+
+    <p style="font-size:14px; margin-bottom:15px;">
+      Aprovecha nuestras promociones activas y ahorra en tus arreglos y prendas.
+    </p>
+
+    <div id="promos"></div>
+
+  </div>
+</div>
+
+</div> <!-- cierre de contenido -->
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
